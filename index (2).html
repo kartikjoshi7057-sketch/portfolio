@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Kartik Joshi portfolio</title>
+<meta name="claude:search" content="Portfolio website of Kartik Joshi, an ECE student. Scroll through project, skills, experience and contact sections while a three.js 3D point scene changes shape behind them. Dark theme with a light mode switch.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: text column on the left, one fixed 3D stage behind that changes shape per section */
+:root{--bg:#0c1222;--panel:rgba(20,29,52,.78);--fg:#eef1f8;--mute:#a3adc6;--line:#2b3757;--accent:#f2b45a;--scan:#5ad1c4;--on:#1a1204;color-scheme:dark;
+--head:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f5fa;--panel:rgba(255,255,255,.82);--fg:#141b2e;--mute:#4c5773;--line:#d3d9e8;--accent:#9a5b08;--scan:#0d7a70;--on:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f5fa;--panel:rgba(255,255,255,.82);--fg:#141b2e;--mute:#4c5773;--line:#d3d9e8;--accent:#9a5b08;--scan:#0d7a70;--on:#fff;color-scheme:light}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:16px}
+nav b{font-family:var(--head);margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:14px}nav a:hover{color:var(--fg)}
+button,.btn{font:600 14px var(--body);border-radius:6px;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--scan);outline-offset:3px}
+section{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding-block:64px;scroll-margin-top:8px}
+.col{max-width:540px;min-width:0}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,92px);letter-spacing:-.03em}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:14px 0;color:var(--mute)}
+.lead{font-size:19px;color:var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:14px;backdrop-filter:blur(8px)}
+.card p{margin:6px 0 0}
+.mono{font:500 13px var(--mono);color:var(--scan)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{font:13px var(--mono);border:1px solid var(--line);border-radius:4px;padding:4px 10px}
+.addr{font:14px var(--mono);overflow-wrap:anywhere;color:var(--fg);user-select:all}
+footer{padding-block:24px;color:var(--mute);font-size:13px}
+@media (max-width:800px){#stage{opacity:.38}section{min-height:70vh}}
+</style>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><b>Kartik Joshi</b><a href="#project">Project</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="theme" type="button">Light mode</button></nav>
+
+<section id="home" data-shape="0"><div class="col">
+<h1>Kartik<br>Joshi</h1>
+<p class="lead">Electronics and Communication Engineering student who is learning to make computers see.</p>
+<p>B.Tech at Medi-Caps University, Indore, graduating 2027. I work with Python, machine learning and computer vision, and I'm interested in embedded systems.</p>
+<div class="row"><a class="btn main" href="#project">See my project</a><a class="btn" href="#contact">Contact me</a></div>
+</div></section>
+
+<section id="project" data-shape="0"><div class="col">
+<h2>Vision-Based Quality Inspection System</h2>
+<p>My final-year project. It is a laptop-based system that works offline and inspects fruits, seeds and grains.</p>
+<div class="card"><h3>My part</h3><p>I worked on training the AI/ML models.</p></div>
+<div class="tags"><span>Python</span><span>OpenCV</span><span>CNN</span><span>YOLO</span></div>
+<p class="mono">The 3D scan behind this page is an illustration, not output from the model.</p>
+</div></section>
+
+<section id="skills" data-shape="1"><div class="col">
+<h2>Skills</h2>
+<div class="card"><h3>Programming</h3><div class="tags"><span>Python</span><span>C++</span><span>SQL</span></div></div>
+<div class="card"><h3>Machine learning and vision</h3><div class="tags"><span>Machine learning</span><span>OpenCV</span><span>CNN</span><span>YOLO</span></div></div>
+<div class="card"><h3>Apps and APIs</h3><div class="tags"><span>Streamlit</span><span>FastAPI</span></div></div>
+</div></section>
+
+<section id="experience" data-shape="2"><div class="col">
+<h2>Experience and learning</h2>
+<div class="card"><h3>Cybersecurity internship</h3><p>In-house Palo Alto cybersecurity internship.</p></div>
+<div class="card"><h3>Google Cloud Arcade</h3><p>Took part in the Arcade Facilitator Program, 2024.</p></div>
+<div class="card"><h3>B.Tech, Electronics and Communication</h3><p>Medi-Caps University, Indore, 2023 to 2027.</p></div>
+</div></section>
+
+<section id="contact" data-shape="3"><div class="col">
+<h2>Contact me</h2>
+<p>I'm a student looking to learn by building. Write to me about projects or internships.</p>
+<div class="card"><h3>Email</h3><div class="addr" id="mail">en23el301049@gmail.com</div><div class="row"><button type="button" id="copy">Copy email</button></div></div>
+<div class="row"><a class="btn main" href="https://www.linkedin.com/in/kartik-joshi-794a66288/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/kartikjoshi7057-sketch" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+<footer>Kartik Joshi, Indore. Built with three.js.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: light)');
+function isLight(){var t=root.dataset.theme;return t?t==='light':mq.matches}
+var paint=function(){};
+function sync(){btn.textContent=isLight()?'Dark mode':'Light mode';paint()}
+btn.onclick=function(){root.dataset.theme=isLight()?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}sync()};
+try{var s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
+mq.addEventListener('change',sync);
+var c=document.getElementById('copy');
+c.onclick=function(){var el=document.getElementById('mail');
+function sel(){var r=document.createRange();r.selectNodeContents(el);var g=getSelection();g.removeAllRanges();g.addRange(r);c.textContent='Selected, now copy'}
+try{navigator.clipboard.writeText(el.textContent).then(function(){c.textContent='Copied'},sel)}catch(e){sel()}};
+sync();
+if(!window.THREE)return;
+var renderer;try{renderer=new THREE.WebGLRenderer({canvas:document.getElementById('stage'),antialias:true,alpha:true})}catch(e){return}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,15);
+var group=new THREE.Group();scene.add(group);
+var N=4000,seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function make(fn){var a=new Float32Array(N*3);for(var i=0;i<N;i++){var p=fn(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a}
+function along(a,b,j){var t=rnd();return[a[0]+(b[0]-a[0])*t+(rnd()-.5)*j,a[1]+(b[1]-a[1])*t+(rnd()-.5)*j,a[2]+(b[2]-a[2])*t+(rnd()-.5)*j]}
+/* 0: fruits, seeds and grains on a belt */
+var items=[];for(var r=0;r<3;r++)for(var k=0;k<4;k++)items.push({x:-4.5+k*3+(r%2)*.8,z:-2.4+r*2.4,type:(r+k)%3});
+var sizes=[[.7,.7,.7],[.7,.4,.4],[.85,.3,.3]];
+function belt(i){if(i%6===0)return[(rnd()-.5)*12,-1,(rnd()<.5?-1:1)*3.6];
+var it=items[rnd()*12|0],s=sizes[it.type],u=rnd()*2-1,th=rnd()*6.283,q=Math.sqrt(1-u*u);
+return[it.x+s[0]*q*Math.cos(th),-1+s[1]+s[1]*u,it.z+s[2]*q*Math.sin(th)]}
+/* 1: microchip with pins and traces */
+function chip(i){var m=i%10;if(m<3)return[(rnd()-.5)*4,(rnd()-.5)*4,.35];
+if(m<4){var e=[[-2,-2],[2,-2],[2,2],[-2,2]],n=i%40/10|0;return along([e[n][0],e[n][1],.35],[e[(n+1)%4][0],e[(n+1)%4][1],.35],.05)}
+var side=i%4,pin=-1.6+(i%9)*.4,d=side<2?1:-1,A=[2*d,pin,0],B=[3*d,pin,0],C=[4.6*d,pin*1.9,0];
+var p=rnd()<.5?along(A,B,.08):along(B,C,.08);return side%2?[p[1],p[0],p[2]]:p}
+/* 2: small neural network */
+var layers=[4,6,6,3],nodes=layers.map(function(n,l){var a=[];for(var j=0;j<n;j++)a.push([-4.5+l*3,(j-(n-1)/2)*1.35,(rnd()-.5)*1.6]);return a});
+var edges=[];for(var l=0;l<3;l++)nodes[l].forEach(function(a){nodes[l+1].forEach(function(b){edges.push([a,b])})});
+var flat=[].concat.apply([],nodes);
+function net(i){if(i%2){var n=flat[(i>>1)%flat.length],u=rnd()*2-1,th=rnd()*6.283,q=Math.sqrt(1-u*u)*.3;return[n[0]+q*Math.cos(th),n[1]+.3*u,n[2]+q*Math.sin(th)]}
+var e=edges[(i>>1)%edges.length];return along(e[0],e[1],.02)}
+/* 3: ringed globe */
+function globe(i){if(i%3===0){var t=rnd()*6.283;return[Math.cos(t)*4.6,Math.sin(t)*1.3,Math.sin(t)*3.2]}
+var y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),a=i*2.39996;return[3*q*Math.cos(a),3*y,3*q*Math.sin(a)]}
+var shapes=[make(belt),make(chip),make(net),make(globe)];
+var geo=new THREE.BufferGeometry(),pos=new Float32Array(shapes[0]);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var dots=new THREE.PointsMaterial({size:.07,transparent:true,opacity:.9});group.add(new THREE.Points(geo,dots));
+/* detection boxes and scan sheet, shown with the belt */
+var boxMat=new THREE.LineBasicMaterial({transparent:true}),boxes=items.map(function(it){var s=sizes[it.type];
+var b=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s[0]*2.3,s[1]*2.3,s[2]*2.3)),boxMat.clone());b.position.set(it.x,-1+s[1],it.z);group.add(b);return b});
+var sheetMat=new THREE.MeshBasicMaterial({transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false});
+var sheet=new THREE.Mesh(new THREE.PlaneGeometry(7.6,3),sheetMat);sheet.rotation.y=Math.PI/2;group.add(sheet);
+paint=function(){var st=getComputedStyle(root),a=st.getPropertyValue('--accent').trim(),sc=st.getPropertyValue('--scan').trim();
+dots.color.set(a);sheetMat.color.set(sc);boxes.forEach(function(b){b.material.color.set(sc)});draw()};
+var shape=0,beltAmt=1,mx=0,my=0,wide=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var secs=document.querySelectorAll('section');
+function pick(){var mid=innerHeight/2;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)shape=+s.dataset.shape});if(still)draw()}
+function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();wide=innerWidth>800;draw()}
+var time=0;
+function draw(){var k=still?1:.055,t=shapes[shape];for(var i=0;i<pos.length;i++)pos[i]+=(t[i]-pos[i])*k;geo.attributes.position.needsUpdate=true;
+beltAmt+=((shape===0?1:0)-beltAmt)*(still?1:.07);
+var sx=Math.sin(time*.6)*6;sheet.position.set(sx,.4,0);sheetMat.opacity=.16*beltAmt;sheet.visible=beltAmt>.02;
+boxes.forEach(function(b,j){var seen=still||items[j].x<sx;b.material.opacity=beltAmt*(seen?.9:.12);b.visible=beltAmt>.02});
+var scale=wide?Math.min(.82,cam.aspect*.5):Math.min(.75,cam.aspect);group.scale.setScalar(scale*(1-.14*beltAmt));
+group.position.x=wide?cam.aspect*2.9:0;
+group.rotation.x=shape===0?.48:.12;
+group.rotation.y=(shape===0?-.45:shape===3?time*.2:Math.sin(time*.3)*.35)+mx*.25;
+group.rotation.x+=my*.12;
+renderer.render(scene,cam)}
+addEventListener('resize',size);addEventListener('scroll',pick,{passive:true});
+addEventListener('pointermove',function(e){if(still)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+size();paint();pick();
+if(!still)(function loop(){time+=.016;draw();requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
